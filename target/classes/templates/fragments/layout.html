@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+<header th:fragment="topnav(active)">
+    <nav class="top-nav">
+        <div class="brand">Travel Booking Operations Portal</div>
+        <div class="nav-links">
+            <a th:href="@{/dashboard}" th:classappend="${active == 'dashboard'} ? 'active' : ''">Dashboard</a>
+            <a th:href="@{/notices}" th:classappend="${active == 'notices'} ? 'active' : ''">Notices</a>
+            <a th:if="${isAdmin}" th:href="@{/admin/agents}" th:classappend="${active == 'agents'} ? 'active' : ''">Booking Agents</a>
+            <form th:action="@{/logout}" method="post" class="logout-form">
+                <button type="submit" class="link-button">Log out</button>
+            </form>
+        </div>
+    </nav>
+</header>
+</body>
+</html>

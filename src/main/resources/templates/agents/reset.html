@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reset Booking Agent Access | Travel Booking Operations Portal</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+<div th:replace="~{fragments/layout :: topnav('agents')}"></div>
+<main class="page">
+    <section class="page-header">
+        <h1>Reset Access</h1>
+        <p th:text="'Account: ' + ${agent.email}"></p>
+    </section>
+
+    <div th:if="${param.error}" class="alert error">Reset token validation failed.</div>
+
+    <section class="panel narrow">
+        <div class="alert" th:if="${currentResetToken != null}">
+            <strong>Current Reset Token:</strong>
+            <span th:text="${currentResetToken}"></span>
+        </div>
+        <form class="stack-form" th:action="@{'/admin/agents/' + ${agent.id} + '/reset'}" method="post">
+            <label for="resetToken">Reset Token</label>
+            <input id="resetToken" name="resetToken" type="text" required>
+
+            <label for="newPassword">New Password</label>
+            <input id="newPassword" name="newPassword" type="text" required>
+
+            <button class="btn-primary" type="submit">Reset Access</button>
+        </form>
+    </section>
+</main>
+</body>
+</html>

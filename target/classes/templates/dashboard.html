@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard | Travel Booking Operations Portal</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+<div th:replace="~{fragments/layout :: topnav('dashboard')}"></div>
+<main class="page">
+    <section class="page-header">
+        <h1>Dashboard</h1>
+        <p th:text="'Welcome, ' + ${displayName} + ' (' + ${role} + ')'"></p>
+    </section>
+
+    <div th:if="${message}" class="alert success" th:text="${message}"></div>
+
+    <section class="card-grid">
+        <article class="info-card">
+            <h3>Notices</h3>
+            <p class="metric" th:text="${noticeCount}"></p>
+        </article>
+        <article class="info-card" th:if="${isAdmin}">
+            <h3>Booking Agents</h3>
+            <p class="metric" th:text="${agentCount}"></p>
+        </article>
+        <article class="info-card">
+            <h3>Access Token</h3>
+            <p th:text="${accessTokenVerified} ? 'Verified in Redis store' : 'Not active'"></p>
+        </article>
+        <article class="info-card">
+            <h3>Session Token</h3>
+            <p th:text="${sessionTokenVerified} ? 'Verified in Session cache store' : 'Not active'"></p>
+        </article>
+    </section>
+
+    <section class="panel">
+        <h2>Current Session State</h2>
+        <div class="kv-grid">
+            <div>
+                <span class="label">Access Token</span>
+                <span th:text="${accessToken} ?: 'N/A'"></span>
+            </div>
+            <div>
+                <span class="label">Session Token</span>
+                <span th:text="${sessionToken} ?: 'N/A'"></span>
+            </div>
+        </div>
+    </section>
+
+    <section class="panel">
+        <h2>Operations Updates</h2>
+        <div class="announcement-list">
+            <article class="announcement-item" th:each="item : ${announcements}">
+                <h3 th:text="${item.title}"></h3>
+                <p th:text="${item.message}"></p>
+                <small th:text="${#temporals.format(item.createdAt, 'yyyy-MM-dd HH:mm')}"></small>
+            </article>
+        </div>
+    </section>
+
+    <section class="quick-links">
+        <a class="btn-secondary" th:href="@{/notices}">Open Notices</a>
+        <a class="btn-secondary" th:if="${isAdmin}" th:href="@{/admin/agents}">Manage Booking Agents</a>
+    </section>
+</main>
+</body>
+</html>

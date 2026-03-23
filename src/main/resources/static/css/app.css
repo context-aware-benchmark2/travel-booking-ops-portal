@@ -1,0 +1,294 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: #f3f5f8;
+    color: #1f2937;
+}
+
+.top-nav {
+    background: #0f2945;
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 24px;
+}
+
+.brand {
+    font-weight: 600;
+    letter-spacing: 0.2px;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.nav-links a,
+.link-button {
+    color: #d8e8fb;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+.nav-links a.active {
+    color: #ffffff;
+    font-weight: 600;
+}
+
+.logout-form {
+    margin: 0;
+}
+
+.link-button {
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+}
+
+.page {
+    max-width: 1100px;
+    margin: 24px auto;
+    padding: 0 16px 28px;
+}
+
+.page-header {
+    margin-bottom: 18px;
+}
+
+.page-header h1 {
+    margin: 0 0 6px;
+}
+
+.page-header p {
+    margin: 0;
+    color: #4b5563;
+}
+
+.row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+}
+
+.card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 14px;
+    margin-bottom: 18px;
+}
+
+.info-card {
+    background: #ffffff;
+    border-radius: 10px;
+    padding: 16px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+}
+
+.metric {
+    font-size: 30px;
+    margin: 8px 0 0;
+    color: #0f2945;
+}
+
+.panel {
+    background: #ffffff;
+    border-radius: 10px;
+    padding: 18px;
+    margin-bottom: 16px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+}
+
+.panel.narrow {
+    max-width: 700px;
+}
+
+.stack-form {
+    display: grid;
+    gap: 10px;
+}
+
+input,
+select,
+textarea {
+    width: 100%;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    padding: 10px;
+    font-size: 14px;
+    background: #ffffff;
+}
+
+.btn-primary,
+.btn-secondary,
+.btn-danger {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: none;
+    border-radius: 8px;
+    padding: 10px 14px;
+    font-size: 14px;
+    cursor: pointer;
+    text-decoration: none;
+}
+
+.btn-primary {
+    background: #0f4c81;
+    color: #ffffff;
+}
+
+.btn-secondary {
+    background: #dde7f2;
+    color: #18324c;
+}
+
+.btn-danger {
+    background: #b42318;
+    color: #ffffff;
+}
+
+.btn-link {
+    color: #0f4c81;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.alert {
+    background: #edf2ff;
+    border-radius: 8px;
+    padding: 10px 12px;
+    margin-bottom: 14px;
+}
+
+.alert.success {
+    background: #dff7e8;
+    color: #0d5f35;
+}
+
+.alert.error {
+    background: #ffe3e0;
+    color: #8d1d1a;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+}
+
+th,
+td {
+    text-align: left;
+    padding: 10px;
+    border-bottom: 1px solid #e5e7eb;
+    vertical-align: top;
+}
+
+th {
+    color: #374151;
+}
+
+.inline-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.inline-actions form {
+    margin: 0;
+}
+
+.kv-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 12px;
+}
+
+.label {
+    display: block;
+    font-size: 12px;
+    color: #6b7280;
+    margin-bottom: 4px;
+}
+
+.announcement-list {
+    display: grid;
+    gap: 10px;
+}
+
+.announcement-item {
+    border: 1px solid #d8e1ec;
+    border-radius: 8px;
+    padding: 12px;
+}
+
+.announcement-item h3 {
+    margin: 0 0 6px;
+}
+
+.announcement-item p {
+    margin: 0 0 6px;
+}
+
+.quick-links {
+    display: flex;
+    gap: 10px;
+}
+
+.notice-content {
+    white-space: pre-wrap;
+    line-height: 1.6;
+}
+
+.login-page {
+    min-height: 100vh;
+    display: grid;
+    place-items: center;
+    background: linear-gradient(120deg, #0f2945, #254f78);
+}
+
+.login-container {
+    width: 100%;
+    max-width: 460px;
+    padding: 16px;
+}
+
+.login-card {
+    background: #ffffff;
+    border-radius: 12px;
+    padding: 24px;
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.25);
+}
+
+.login-card h1 {
+    margin-top: 0;
+    margin-bottom: 8px;
+    font-size: 26px;
+}
+
+.subtext {
+    color: #6b7280;
+    margin-top: 0;
+    margin-bottom: 16px;
+}
+
+@media (max-width: 900px) {
+    .row {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .top-nav {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+    }
+}

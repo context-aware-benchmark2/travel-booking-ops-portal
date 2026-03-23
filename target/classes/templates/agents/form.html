@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Booking Agent | Travel Booking Operations Portal</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+<div th:replace="~{fragments/layout :: topnav('agents')}"></div>
+<main class="page">
+    <section class="page-header">
+        <h1>Create Booking Agent Account</h1>
+    </section>
+
+    <section class="panel narrow">
+        <form class="stack-form" th:action="@{/admin/agents}" method="post">
+            <label for="fullName">Full Name</label>
+            <input id="fullName" name="fullName" type="text" required>
+
+            <label for="email">Email</label>
+            <input id="email" name="email" type="email" required>
+
+            <label for="role">Role</label>
+            <select id="role" name="role" required>
+                <option value="BOOKING_AGENT" selected>booking_agent</option>
+            </select>
+
+            <label for="region">Region</label>
+            <input id="region" name="region" type="text" required>
+
+            <label for="password">Initial Password</label>
+            <input id="password" name="password" type="text" required>
+
+            <button class="btn-primary" type="submit">Create Account</button>
+        </form>
+    </section>
+</main>
+</body>
+</html>

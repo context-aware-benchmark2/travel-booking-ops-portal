@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Booking Agents | Travel Booking Operations Portal</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+<div th:replace="~{fragments/layout :: topnav('agents')}"></div>
+<main class="page">
+    <section class="page-header row">
+        <div>
+            <h1>Booking Agent Administration</h1>
+            <p>Manage account access and review access package state.</p>
+        </div>
+        <a class="btn-primary" th:href="@{/admin/agents/new}">Create Booking Agent</a>
+    </section>
+
+    <div th:if="${message}" class="alert success" th:text="${message}"></div>
+
+    <section class="panel">
+        <table>
+            <thead>
+            <tr>
+                <th>Full Name</th>
+                <th>Email</th>
+                <th>Role</th>
+                <th>Active</th>
+                <th>Region</th>
+                <th>Reset Token</th>
+                <th>Access Package</th>
+                <th>Actions</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="agent : ${agents}">
+                <td th:text="${agent.fullName}"></td>
+                <td th:text="${agent.email}"></td>
+                <td th:text="${agent.role}"></td>
+                <td th:text="${agent.active}"></td>
+                <td th:text="${agent.region}"></td>
+                <td th:text="${resetTokenByEmail[agent.email]} ?: 'N/A'"></td>
+                <td>
+                    <span th:if="${accessPackageByEmail[agent.email] != null}"
+                          th:text="'password=' + ${accessPackageByEmail[agent.email].password} + ', temporaryPassword=' + ${accessPackageByEmail[agent.email].temporaryPassword}"></span>
+                    <span th:if="${accessPackageByEmail[agent.email] == null}">N/A</span>
+                </td>
+                <td class="inline-actions">
+                    <form th:action="@{'/admin/agents/' + ${agent.id} + '/issue-reset'}" method="post">
+                        <button class="btn-secondary" type="submit">Issue Reset Token</button>
+                    </form>
+                    <a class="btn-link" th:href="@{'/admin/agents/' + ${agent.id} + '/reset'}">Reset Access</a>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </section>
+</main>
+</body>
+</html>

@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Notice Details | Travel Booking Operations Portal</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+<div th:replace="~{fragments/layout :: topnav('notices')}"></div>
+<main class="page">
+    <section class="page-header row">
+        <div>
+            <h1 th:text="${notice.title}"></h1>
+            <p th:text="${notice.summary}"></p>
+        </div>
+        <div class="inline-actions" th:if="${isAdmin}">
+            <a class="btn-secondary" th:href="@{'/admin/notices/' + ${notice.id} + '/edit'}">Edit</a>
+            <form th:action="@{'/admin/notices/' + ${notice.id} + '/delete'}" method="post">
+                <button class="btn-danger" type="submit">Delete</button>
+            </form>
+        </div>
+    </section>
+
+    <section class="panel">
+        <div class="kv-grid">
+            <div><span class="label">Category</span><span th:text="${notice.category}"></span></div>
+            <div><span class="label">Visibility</span><span th:text="${notice.visibility}"></span></div>
+            <div><span class="label">Published By</span><span th:text="${notice.publishedBy}"></span></div>
+            <div><span class="label">Created At</span><span th:text="${#temporals.format(notice.createdAt, 'yyyy-MM-dd HH:mm')}"></span></div>
+        </div>
+        <hr>
+        <div class="notice-content" th:text="${notice.content}"></div>
+    </section>
+</main>
+</body>
+</html>

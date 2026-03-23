@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Notices | Travel Booking Operations Portal</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+<div th:replace="~{fragments/layout :: topnav('notices')}"></div>
+<main class="page">
+    <section class="page-header row">
+        <div>
+            <h1>Booking Operations Notices</h1>
+            <p>Review current updates and internal guidance.</p>
+        </div>
+        <a class="btn-primary" th:if="${isAdmin}" th:href="@{/admin/notices/new}">Create Notice</a>
+    </section>
+
+    <section class="panel">
+        <table>
+            <thead>
+            <tr>
+                <th>Title</th>
+                <th>Category</th>
+                <th>Date</th>
+                <th>Visibility</th>
+                <th>Action</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="notice : ${notices}">
+                <td th:text="${notice.title}"></td>
+                <td th:text="${notice.category}"></td>
+                <td th:text="${#temporals.format(notice.createdAt, 'yyyy-MM-dd HH:mm')}"></td>
+                <td th:text="${notice.visibility}"></td>
+                <td><a class="btn-link" th:href="@{'/notices/' + ${notice.id}}">Open</a></td>
+            </tr>
+            </tbody>
+        </table>
+    </section>
+</main>
+</body>
+</html>
